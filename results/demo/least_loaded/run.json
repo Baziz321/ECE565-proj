@@ -1,0 +1,206 @@
+{
+  "policy": "least_loaded",
+  "cores": 2,
+  "migration_cost": 1,
+  "margin": 0,
+  "tasks": [
+    {
+      "id": "P1",
+      "arrival": 0,
+      "burst": 12,
+      "core": 0,
+      "start": 0,
+      "completion": 12,
+      "migrations": 0,
+      "response": 0,
+      "waiting": 0,
+      "turnaround": 12
+    },
+    {
+      "id": "P2",
+      "arrival": 0,
+      "burst": 2,
+      "core": 1,
+      "start": 0,
+      "completion": 2,
+      "migrations": 0,
+      "response": 0,
+      "waiting": 0,
+      "turnaround": 2
+    },
+    {
+      "id": "P3",
+      "arrival": 0,
+      "burst": 10,
+      "core": 1,
+      "start": 2,
+      "completion": 12,
+      "migrations": 0,
+      "response": 2,
+      "waiting": 2,
+      "turnaround": 12
+    },
+    {
+      "id": "P4",
+      "arrival": 0,
+      "burst": 3,
+      "core": 0,
+      "start": 12,
+      "completion": 15,
+      "migrations": 0,
+      "response": 12,
+      "waiting": 12,
+      "turnaround": 15
+    }
+  ],
+  "events": [
+    {
+      "time": 0,
+      "kind": "arrival",
+      "task": "P1",
+      "core": -1
+    },
+    {
+      "time": 0,
+      "kind": "assignment",
+      "task": "P1",
+      "core": 0
+    },
+    {
+      "time": 0,
+      "kind": "arrival",
+      "task": "P2",
+      "core": -1
+    },
+    {
+      "time": 0,
+      "kind": "assignment",
+      "task": "P2",
+      "core": 1
+    },
+    {
+      "time": 0,
+      "kind": "arrival",
+      "task": "P3",
+      "core": -1
+    },
+    {
+      "time": 0,
+      "kind": "assignment",
+      "task": "P3",
+      "core": 1
+    },
+    {
+      "time": 0,
+      "kind": "arrival",
+      "task": "P4",
+      "core": -1
+    },
+    {
+      "time": 0,
+      "kind": "assignment",
+      "task": "P4",
+      "core": 0
+    },
+    {
+      "time": 0,
+      "kind": "dispatch",
+      "task": "P1",
+      "core": 0
+    },
+    {
+      "time": 0,
+      "kind": "dispatch",
+      "task": "P2",
+      "core": 1
+    },
+    {
+      "time": 2,
+      "kind": "completion",
+      "task": "P2",
+      "core": 1
+    },
+    {
+      "time": 2,
+      "kind": "dispatch",
+      "task": "P3",
+      "core": 1
+    },
+    {
+      "time": 12,
+      "kind": "completion",
+      "task": "P1",
+      "core": 0
+    },
+    {
+      "time": 12,
+      "kind": "completion",
+      "task": "P3",
+      "core": 1
+    },
+    {
+      "time": 12,
+      "kind": "dispatch",
+      "task": "P4",
+      "core": 0
+    },
+    {
+      "time": 15,
+      "kind": "completion",
+      "task": "P4",
+      "core": 0
+    }
+  ],
+  "segments": [
+    {
+      "core": 0,
+      "task": "P1",
+      "kind": "run",
+      "start": 0,
+      "end": 12
+    },
+    {
+      "core": 1,
+      "task": "P2",
+      "kind": "run",
+      "start": 0,
+      "end": 2
+    },
+    {
+      "core": 1,
+      "task": "P3",
+      "kind": "run",
+      "start": 2,
+      "end": 12
+    },
+    {
+      "core": 0,
+      "task": "P4",
+      "kind": "run",
+      "start": 12,
+      "end": 15
+    }
+  ],
+  "metrics": {
+    "tasks": 4,
+    "makespan": 15,
+    "mean_waiting": 3.5,
+    "mean_response": 3.5,
+    "mean_turnaround": 10.25,
+    "throughput": 0.26666666666666666,
+    "busy_time": [
+      15,
+      12
+    ],
+    "utilization": [
+      1.0,
+      0.8
+    ],
+    "mean_utilization": 0.9,
+    "min_utilization": 0.8,
+    "max_utilization": 1.0,
+    "utilization_std": 0.09999999999999998,
+    "migrations": 0,
+    "migration_time": 0
+  }
+}

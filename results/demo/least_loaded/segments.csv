@@ -1,0 +1,5 @@
+core,task,kind,start,end
+0,P1,run,0,12
+1,P2,run,0,2
+1,P3,run,2,12
+0,P4,run,12,15

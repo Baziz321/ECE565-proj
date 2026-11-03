@@ -1,0 +1,26 @@
+test_baselines_against_independent_availability_oracle (test_simulator.Invariants.test_baselines_against_independent_availability_oracle) ... ok
+test_replay_and_no_input_mutation (test_simulator.Invariants.test_replay_and_no_input_mutation) ... ok
+test_time_translation (test_simulator.Invariants.test_time_translation) ... ok
+test_workload_matrix (test_simulator.Invariants.test_workload_matrix) ... ok
+test_all_three_event_types_at_same_timestamp (test_simulator.KnownAnswers.test_all_three_event_types_at_same_timestamp) ... ok
+test_arrival_during_migration_cannot_overtake (test_simulator.KnownAnswers.test_arrival_during_migration_cannot_overtake) ... ok
+test_aware_known_answer (test_simulator.KnownAnswers.test_aware_known_answer) ... ok
+test_aware_rejects_cost_equal_to_saving (test_simulator.KnownAnswers.test_aware_rejects_cost_equal_to_saving) ... ok
+test_empty (test_simulator.KnownAnswers.test_empty) ... ok
+test_high_cost_steal_hurts (test_simulator.KnownAnswers.test_high_cost_steal_hurts) ... ok
+test_invalid_input (test_simulator.KnownAnswers.test_invalid_input) ... ok
+test_least_loaded (test_simulator.KnownAnswers.test_least_loaded) ... ok
+test_migration_end_before_same_time_arrival (test_simulator.KnownAnswers.test_migration_end_before_same_time_arrival) ... ok
+test_nonzero_origin_and_idle_gap (test_simulator.KnownAnswers.test_nonzero_origin_and_idle_gap) ... ok
+test_one_core_cannot_migrate (test_simulator.KnownAnswers.test_one_core_cannot_migrate) ... ok
+test_remaining_work_not_original_burst_or_queue_count (test_simulator.KnownAnswers.test_remaining_work_not_original_burst_or_queue_count) ... ok
+test_round_robin (test_simulator.KnownAnswers.test_round_robin) ... ok
+test_same_time_fifo_and_stable_input_order (test_simulator.KnownAnswers.test_same_time_fifo_and_stable_input_order) ... ok
+test_simultaneous_completions_precede_arrivals (test_simulator.KnownAnswers.test_simultaneous_completions_precede_arrivals) ... ok
+test_steal_known_answer (test_simulator.KnownAnswers.test_steal_known_answer) ... ok
+test_zero_cost_migration (test_simulator.KnownAnswers.test_zero_cost_migration) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.139s
+
+OK

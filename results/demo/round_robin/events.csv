@@ -1,0 +1,17 @@
+time,kind,task,core
+0,arrival,P1,-1
+0,assignment,P1,0
+0,arrival,P2,-1
+0,assignment,P2,1
+0,arrival,P3,-1
+0,assignment,P3,0
+0,arrival,P4,-1
+0,assignment,P4,1
+0,dispatch,P1,0
+0,dispatch,P2,1
+2,completion,P2,1
+2,dispatch,P4,1
+5,completion,P4,1
+12,completion,P1,0
+12,dispatch,P3,0
+22,completion,P3,0

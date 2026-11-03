@@ -1,0 +1,22 @@
+[
+  {
+    "id": "P1",
+    "arrival": 0,
+    "burst": 12
+  },
+  {
+    "id": "P2",
+    "arrival": 0,
+    "burst": 2
+  },
+  {
+    "id": "P3",
+    "arrival": 0,
+    "burst": 10
+  },
+  {
+    "id": "P4",
+    "arrival": 0,
+    "burst": 3
+  }
+]
