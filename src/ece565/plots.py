@@ -15,11 +15,12 @@ def pyplot():
 
 
 LABELS = {'round_robin':'Round robin', 'least_loaded':'Least loaded',
-          'work_stealing':'Work stealing', 'migration_aware':'Migration aware'}
-COLORS = ['#315a86','#168276','#df9537','#a75571']
+          'work_stealing':'Work stealing', 'migration_aware':'Migration aware',
+          'shortest_queue':'Shortest queue', 'shortest_job_first':'Shortest job first'}
+COLORS = ['#315a86','#168276','#df9537','#a75571','#6e64a4','#587342']
 
 
-def gantt(results, path, title='FIFO execution and migration delay'):
+def gantt(results, path, title='Task execution and migration delay'):
     plt = pyplot()
     fig, axes = plt.subplots(len(results),1,figsize=(12,2.4*len(results)),squeeze=False)
     end = max((s['end'] for r in results for s in r.segments),default=1)
@@ -27,7 +28,7 @@ def gantt(results, path, title='FIFO execution and migration delay'):
         for s in r.segments:
             migration = s['kind']=='migration'
             ax.barh(s['core'],s['end']-s['start'],left=s['start'],height=.6,
-                    color='#ededed' if migration else COLORS[s['core']%4],
+                    color='#ededed' if migration else COLORS[s['core']%len(COLORS)],
                     edgecolor='#666666' if migration else 'white',
                     hatch='///' if migration else None)
             if not migration and s['end']-s['start'] >= end/32:
@@ -51,20 +52,24 @@ def comparison(rows,path):
     from statistics import fmean, stdev
     from .simulator import POLICIES
     plt = pyplot()
-    fig,axes=plt.subplots(1,3,figsize=(13,4.5))
+    fig,axes=plt.subplots(2,3,figsize=(15,8),sharex='col')
     kinds=('balanced','heterogeneous','bursty')
-    for ax,kind in zip(axes,kinds):
-        for i,policy in enumerate(POLICIES):
-            vals=[r['makespan'] for r in rows if r['workload']==kind and
-                  r['cores']==8 and r['migration_cost']==4 and r['policy']==policy]
-            ax.bar(i,fmean(vals),yerr=stdev(vals) if len(vals)>1 else 0,
-                   color=COLORS[i],capsize=4)
-        ax.set_xticks(range(4),[LABELS[p] for p in POLICIES],rotation=28,ha='right')
-        ax.set_title(kind.capitalize())
-        ax.set_ylabel('Makespan (time units)')
-        ax.grid(axis='y',alpha=.15)
-        ax.set_axisbelow(True)
-    fig.suptitle('Pilot comparison | 8 cores | migration cost 4 | margin 2\n'
+    for column, kind in enumerate(kinds):
+        axes[0, column].set_title(kind.capitalize())
+        for row, (metric, label) in enumerate(
+                [('makespan', 'Makespan'), ('mean_waiting', 'Mean waiting')]):
+            ax = axes[row, column]
+            for i, policy in enumerate(POLICIES):
+                vals = [r[metric] for r in rows if r['workload'] == kind and
+                        r['cores'] == 8 and r['migration_cost'] == 4 and r['policy'] == policy]
+                ax.bar(i, fmean(vals), yerr=stdev(vals) if len(vals) > 1 else 0,
+                       color=COLORS[i], capsize=4)
+            ax.set_ylabel(f'{label} (time units)')
+            ax.grid(axis='y', alpha=.15)
+            ax.set_axisbelow(True)
+        axes[-1, column].set_xticks(range(len(POLICIES)), [LABELS[p] for p in POLICIES],
+                                   rotation=30, ha='right')
+    fig.suptitle('Scheduling comparison | 8 cores | migration cost 4 | margin 2\n'
                  '120 tasks per seed; bars = mean, whiskers = sample SD across 3 seeds',fontsize=13)
     fig.tight_layout(rect=(0,0,1,.88))
     fig.savefig(path,dpi=180)
@@ -96,7 +101,7 @@ def architecture(path):
     ax.axis('off')
     boxes=[(.3,2.8,2.5,1.1,'Seeded workloads\nID, arrival, burst'),
            (3.6,2.8,3,1.1,'Event engine\nClock + priority queue'),
-           (7.5,2.8,4,1.1,'Core model\nFIFO queue + execution state'),
+           (7.5,2.8,4,1.1,'Core model\nWaiting queue + execution state'),
            (3.6,.5,3,1.1,'Scheduling policy\nPlacement + migration rule'),
            (7.5,.5,4,1.1,'Event log and metrics\nCSV / JSON / Gantt charts')]
     for x,y,w,h,label in boxes:

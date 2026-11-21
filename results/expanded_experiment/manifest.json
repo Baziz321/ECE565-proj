@@ -1,0 +1,41 @@
+{
+  "python": "3.12.14",
+  "seeds": [
+    7,
+    19,
+    42
+  ],
+  "tasks_per_workload": 120,
+  "cores": [
+    4,
+    8,
+    16
+  ],
+  "penalties": [
+    0,
+    1,
+    4,
+    12
+  ],
+  "margin": 2,
+  "policies": [
+    "round_robin",
+    "least_loaded",
+    "work_stealing",
+    "migration_aware",
+    "shortest_queue",
+    "shortest_job_first"
+  ],
+  "runs": 648,
+  "workload_sha256": {
+    "workloads\\balanced_7.json": "43cb9abf823a5f5f4612e2cfa871839a6b8e8e0590133a7a7ac7a611062242ed",
+    "workloads\\balanced_19.json": "b35052f92b5c9d7403672ca1a24e7355aa7a7ad0966ebe828d78e8bbbb48996a",
+    "workloads\\balanced_42.json": "6a7d21d16672eb67103264b56937690adbd71781cefc2756c554cf50fdef4d9c",
+    "workloads\\heterogeneous_7.json": "4177d062d624cc7f89912ebec61fa77291c28fc7eb4dbc9df3b52b5577527e8a",
+    "workloads\\heterogeneous_19.json": "45313081507ff7dd84117dbd996b28c8cdedc907b3f1856c39d5f4a2da1aaeb2",
+    "workloads\\heterogeneous_42.json": "8b4c944090e9a3b3ebf4ba4059332fde6852a85b6783663a11492b25b3c70b0c",
+    "workloads\\bursty_7.json": "c219d0fdf783cf2efc4757683e152a6e097e502af4247c3f19249e856a5ba5d6",
+    "workloads\\bursty_19.json": "24ef3fe651331f886f6757b070aec71b639b639e4b935bfa2bb4a8927f272ffe",
+    "workloads\\bursty_42.json": "940809dad348ad0984df833b713be353ab747dec0a4d3f1aa9650a893b963407"
+  }
+}

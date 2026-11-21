@@ -121,8 +121,21 @@ class KnownAnswers(unittest.TestCase):
     def test_one_core_cannot_migrate(self):
         for policy in POLICIES:
             r = simulate(jobs([4,2,3]), 1, policy)
-            self.assertEqual([t['completion'] for t in r.tasks], [4,6,9])
+            expected = [9,2,5] if policy == 'shortest_job_first' else [4,6,9]
+            self.assertEqual([t['completion'] for t in r.tasks], expected)
             self.assertEqual(r.metrics['migrations'], 0)
+
+    def test_shortest_queue_counts_running_tasks(self):
+        tasks = [Task('a',0,10), Task('b',0,2), Task('c',0,3), Task('d',2,1)]
+        r = simulate(tasks, 2, 'shortest_queue')
+        self.assertEqual([t['core'] for t in r.tasks], [0,1,0,1])
+        self.assertEqual([t['completion'] for t in r.tasks], [10,2,13,3])
+
+    def test_shortest_job_first_preserves_ties_and_does_not_preempt(self):
+        tasks = [Task('a',0,10), Task('b',1,5), Task('c',1,2), Task('d',2,2)]
+        r = simulate(tasks, 1, 'shortest_job_first')
+        self.assertEqual([t['start'] for t in r.tasks], [0,14,10,12])
+        self.assertEqual(r.metrics['p95_waiting'], 13)
 
     def test_invalid_input(self):
         for kw in ({'cores':0}, {'cores':True}, {'migration_cost':-1},
