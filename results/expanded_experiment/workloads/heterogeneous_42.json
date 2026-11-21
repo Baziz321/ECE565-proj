@@ -1,0 +1,602 @@
+[
+  {
+    "id": "P001",
+    "arrival": 0,
+    "burst": 30
+  },
+  {
+    "id": "P002",
+    "arrival": 0,
+    "burst": 2
+  },
+  {
+    "id": "P003",
+    "arrival": 0,
+    "burst": 2
+  },
+  {
+    "id": "P004",
+    "arrival": 0,
+    "burst": 51
+  },
+  {
+    "id": "P005",
+    "arrival": 0,
+    "burst": 48
+  },
+  {
+    "id": "P006",
+    "arrival": 0,
+    "burst": 1
+  },
+  {
+    "id": "P007",
+    "arrival": 0,
+    "burst": 32
+  },
+  {
+    "id": "P008",
+    "arrival": 0,
+    "burst": 2
+  },
+  {
+    "id": "P009",
+    "arrival": 0,
+    "burst": 47
+  },
+  {
+    "id": "P010",
+    "arrival": 0,
+    "burst": 6
+  },
+  {
+    "id": "P011",
+    "arrival": 0,
+    "burst": 2
+  },
+  {
+    "id": "P012",
+    "arrival": 0,
+    "burst": 5
+  },
+  {
+    "id": "P013",
+    "arrival": 1,
+    "burst": 1
+  },
+  {
+    "id": "P014",
+    "arrival": 1,
+    "burst": 6
+  },
+  {
+    "id": "P015",
+    "arrival": 1,
+    "burst": 3
+  },
+  {
+    "id": "P016",
+    "arrival": 1,
+    "burst": 2
+  },
+  {
+    "id": "P017",
+    "arrival": 1,
+    "burst": 3
+  },
+  {
+    "id": "P018",
+    "arrival": 1,
+    "burst": 32
+  },
+  {
+    "id": "P019",
+    "arrival": 1,
+    "burst": 1
+  },
+  {
+    "id": "P020",
+    "arrival": 1,
+    "burst": 3
+  },
+  {
+    "id": "P021",
+    "arrival": 1,
+    "burst": 1
+  },
+  {
+    "id": "P022",
+    "arrival": 1,
+    "burst": 5
+  },
+  {
+    "id": "P023",
+    "arrival": 1,
+    "burst": 59
+  },
+  {
+    "id": "P024",
+    "arrival": 1,
+    "burst": 1
+  },
+  {
+    "id": "P025",
+    "arrival": 2,
+    "burst": 6
+  },
+  {
+    "id": "P026",
+    "arrival": 2,
+    "burst": 5
+  },
+  {
+    "id": "P027",
+    "arrival": 2,
+    "burst": 6
+  },
+  {
+    "id": "P028",
+    "arrival": 2,
+    "burst": 31
+  },
+  {
+    "id": "P029",
+    "arrival": 2,
+    "burst": 3
+  },
+  {
+    "id": "P030",
+    "arrival": 2,
+    "burst": 57
+  },
+  {
+    "id": "P031",
+    "arrival": 2,
+    "burst": 1
+  },
+  {
+    "id": "P032",
+    "arrival": 2,
+    "burst": 3
+  },
+  {
+    "id": "P033",
+    "arrival": 2,
+    "burst": 6
+  },
+  {
+    "id": "P034",
+    "arrival": 2,
+    "burst": 2
+  },
+  {
+    "id": "P035",
+    "arrival": 2,
+    "burst": 3
+  },
+  {
+    "id": "P036",
+    "arrival": 2,
+    "burst": 6
+  },
+  {
+    "id": "P037",
+    "arrival": 3,
+    "burst": 6
+  },
+  {
+    "id": "P038",
+    "arrival": 3,
+    "burst": 49
+  },
+  {
+    "id": "P039",
+    "arrival": 3,
+    "burst": 5
+  },
+  {
+    "id": "P040",
+    "arrival": 3,
+    "burst": 2
+  },
+  {
+    "id": "P041",
+    "arrival": 3,
+    "burst": 4
+  },
+  {
+    "id": "P042",
+    "arrival": 3,
+    "burst": 6
+  },
+  {
+    "id": "P043",
+    "arrival": 3,
+    "burst": 6
+  },
+  {
+    "id": "P044",
+    "arrival": 3,
+    "burst": 1
+  },
+  {
+    "id": "P045",
+    "arrival": 3,
+    "burst": 1
+  },
+  {
+    "id": "P046",
+    "arrival": 3,
+    "burst": 4
+  },
+  {
+    "id": "P047",
+    "arrival": 3,
+    "burst": 1
+  },
+  {
+    "id": "P048",
+    "arrival": 3,
+    "burst": 5
+  },
+  {
+    "id": "P049",
+    "arrival": 4,
+    "burst": 2
+  },
+  {
+    "id": "P050",
+    "arrival": 4,
+    "burst": 4
+  },
+  {
+    "id": "P051",
+    "arrival": 4,
+    "burst": 2
+  },
+  {
+    "id": "P052",
+    "arrival": 4,
+    "burst": 2
+  },
+  {
+    "id": "P053",
+    "arrival": 4,
+    "burst": 6
+  },
+  {
+    "id": "P054",
+    "arrival": 4,
+    "burst": 6
+  },
+  {
+    "id": "P055",
+    "arrival": 4,
+    "burst": 5
+  },
+  {
+    "id": "P056",
+    "arrival": 4,
+    "burst": 3
+  },
+  {
+    "id": "P057",
+    "arrival": 4,
+    "burst": 2
+  },
+  {
+    "id": "P058",
+    "arrival": 4,
+    "burst": 1
+  },
+  {
+    "id": "P059",
+    "arrival": 4,
+    "burst": 57
+  },
+  {
+    "id": "P060",
+    "arrival": 4,
+    "burst": 34
+  },
+  {
+    "id": "P061",
+    "arrival": 5,
+    "burst": 6
+  },
+  {
+    "id": "P062",
+    "arrival": 5,
+    "burst": 5
+  },
+  {
+    "id": "P063",
+    "arrival": 5,
+    "burst": 42
+  },
+  {
+    "id": "P064",
+    "arrival": 5,
+    "burst": 5
+  },
+  {
+    "id": "P065",
+    "arrival": 5,
+    "burst": 5
+  },
+  {
+    "id": "P066",
+    "arrival": 5,
+    "burst": 5
+  },
+  {
+    "id": "P067",
+    "arrival": 5,
+    "burst": 51
+  },
+  {
+    "id": "P068",
+    "arrival": 5,
+    "burst": 51
+  },
+  {
+    "id": "P069",
+    "arrival": 5,
+    "burst": 6
+  },
+  {
+    "id": "P070",
+    "arrival": 5,
+    "burst": 1
+  },
+  {
+    "id": "P071",
+    "arrival": 5,
+    "burst": 4
+  },
+  {
+    "id": "P072",
+    "arrival": 5,
+    "burst": 4
+  },
+  {
+    "id": "P073",
+    "arrival": 6,
+    "burst": 60
+  },
+  {
+    "id": "P074",
+    "arrival": 6,
+    "burst": 5
+  },
+  {
+    "id": "P075",
+    "arrival": 6,
+    "burst": 5
+  },
+  {
+    "id": "P076",
+    "arrival": 6,
+    "burst": 57
+  },
+  {
+    "id": "P077",
+    "arrival": 6,
+    "burst": 6
+  },
+  {
+    "id": "P078",
+    "arrival": 6,
+    "burst": 2
+  },
+  {
+    "id": "P079",
+    "arrival": 6,
+    "burst": 2
+  },
+  {
+    "id": "P080",
+    "arrival": 6,
+    "burst": 49
+  },
+  {
+    "id": "P081",
+    "arrival": 6,
+    "burst": 4
+  },
+  {
+    "id": "P082",
+    "arrival": 6,
+    "burst": 33
+  },
+  {
+    "id": "P083",
+    "arrival": 6,
+    "burst": 3
+  },
+  {
+    "id": "P084",
+    "arrival": 6,
+    "burst": 1
+  },
+  {
+    "id": "P085",
+    "arrival": 7,
+    "burst": 5
+  },
+  {
+    "id": "P086",
+    "arrival": 7,
+    "burst": 32
+  },
+  {
+    "id": "P087",
+    "arrival": 7,
+    "burst": 1
+  },
+  {
+    "id": "P088",
+    "arrival": 7,
+    "burst": 2
+  },
+  {
+    "id": "P089",
+    "arrival": 7,
+    "burst": 5
+  },
+  {
+    "id": "P090",
+    "arrival": 7,
+    "burst": 3
+  },
+  {
+    "id": "P091",
+    "arrival": 7,
+    "burst": 2
+  },
+  {
+    "id": "P092",
+    "arrival": 7,
+    "burst": 6
+  },
+  {
+    "id": "P093",
+    "arrival": 7,
+    "burst": 4
+  },
+  {
+    "id": "P094",
+    "arrival": 7,
+    "burst": 4
+  },
+  {
+    "id": "P095",
+    "arrival": 7,
+    "burst": 1
+  },
+  {
+    "id": "P096",
+    "arrival": 7,
+    "burst": 2
+  },
+  {
+    "id": "P097",
+    "arrival": 8,
+    "burst": 40
+  },
+  {
+    "id": "P098",
+    "arrival": 8,
+    "burst": 48
+  },
+  {
+    "id": "P099",
+    "arrival": 8,
+    "burst": 5
+  },
+  {
+    "id": "P100",
+    "arrival": 8,
+    "burst": 1
+  },
+  {
+    "id": "P101",
+    "arrival": 8,
+    "burst": 52
+  },
+  {
+    "id": "P102",
+    "arrival": 8,
+    "burst": 37
+  },
+  {
+    "id": "P103",
+    "arrival": 8,
+    "burst": 58
+  },
+  {
+    "id": "P104",
+    "arrival": 8,
+    "burst": 57
+  },
+  {
+    "id": "P105",
+    "arrival": 8,
+    "burst": 1
+  },
+  {
+    "id": "P106",
+    "arrival": 8,
+    "burst": 3
+  },
+  {
+    "id": "P107",
+    "arrival": 8,
+    "burst": 2
+  },
+  {
+    "id": "P108",
+    "arrival": 8,
+    "burst": 6
+  },
+  {
+    "id": "P109",
+    "arrival": 9,
+    "burst": 2
+  },
+  {
+    "id": "P110",
+    "arrival": 9,
+    "burst": 4
+  },
+  {
+    "id": "P111",
+    "arrival": 9,
+    "burst": 1
+  },
+  {
+    "id": "P112",
+    "arrival": 9,
+    "burst": 51
+  },
+  {
+    "id": "P113",
+    "arrival": 9,
+    "burst": 3
+  },
+  {
+    "id": "P114",
+    "arrival": 9,
+    "burst": 4
+  },
+  {
+    "id": "P115",
+    "arrival": 9,
+    "burst": 6
+  },
+  {
+    "id": "P116",
+    "arrival": 9,
+    "burst": 51
+  },
+  {
+    "id": "P117",
+    "arrival": 9,
+    "burst": 31
+  },
+  {
+    "id": "P118",
+    "arrival": 9,
+    "burst": 6
+  },
+  {
+    "id": "P119",
+    "arrival": 9,
+    "burst": 1
+  },
+  {
+    "id": "P120",
+    "arrival": 9,
+    "burst": 2
+  }
+]

@@ -2,9 +2,13 @@
 from dataclasses import asdict, dataclass, field
 import heapq
 from itertools import count
+from math import ceil
 from statistics import fmean, pstdev
 
-POLICIES = ("round_robin", "least_loaded", "work_stealing", "migration_aware")
+POLICIES = (
+    "round_robin", "least_loaded", "work_stealing", "migration_aware",
+    "shortest_queue", "shortest_job_first",
+)
 
 
 @dataclass(frozen=True)
@@ -73,7 +77,7 @@ def simulate(tasks, cores=4, policy="round_robin", migration_cost=1, margin=0):
     """Run fresh state. Equal-time arrivals preserve input order; ties use core ID.
 
     A timestamp is one atomic scheduling epoch: completions, migration ends,
-    arrivals, rebalancing, then FIFO dispatch. Migration-aware makes at most one
+    arrivals, rebalancing, then dispatch. Migration-aware makes at most one
     move per epoch containing an arrival/completion. Stealing checks idle cores
     in ascending order at every epoch. Each task can move at most once.
     """
@@ -139,8 +143,11 @@ def simulate(tasks, cores=4, policy="round_robin", migration_cost=1, margin=0):
                 push(core.until, 0, "completion", core_id, job)
             else:
                 log("arrival", now, job, -1)
-                if policy == "least_loaded":
+                if policy in ("least_loaded", "shortest_job_first"):
                     destination = min(range(cores), key=lambda i: (finish_time(cpus[i], now), i))
+                elif policy == "shortest_queue":
+                    destination = min(range(cores), key=lambda i: (
+                        len(cpus[i].queue) + (cpus[i].active is not None), i))
                 else:
                     destination = rr % cores
                     rr += 1
@@ -187,7 +194,10 @@ def simulate(tasks, cores=4, policy="round_robin", migration_cost=1, margin=0):
         for core_id, core in enumerate(cpus):
             if core.active is not None or not core.queue:
                 continue
-            job = core.queue.pop(0)
+            position = 0
+            if policy == "shortest_job_first":
+                position = min(range(len(core.queue)), key=lambda i: core.queue[i].task.burst)
+            job = core.queue.pop(position)
             core.active = job
             if job.pending:
                 core.phase, core.until = "migration", now + job.pending
@@ -218,8 +228,10 @@ def simulate(tasks, cores=4, policy="round_robin", migration_cost=1, margin=0):
                 if s["core"] == i and s["kind"] == "run") for i in range(cores)]
     utilization = [b / makespan if makespan else 0.0 for b in busy]
     migrations = sum(r["migrations"] for r in rows)
+    waits = sorted(r["waiting"] for r in rows)
     metrics = dict(tasks=len(rows), makespan=makespan,
-                   mean_waiting=fmean(r["waiting"] for r in rows) if rows else 0.0,
+                   mean_waiting=fmean(waits) if waits else 0.0,
+                   p95_waiting=waits[ceil(0.95 * len(waits)) - 1] if waits else 0,
                    mean_response=fmean(r["response"] for r in rows) if rows else 0.0,
                    mean_turnaround=fmean(r["turnaround"] for r in rows) if rows else 0.0,
                    throughput=len(rows)/makespan if makespan else 0.0,

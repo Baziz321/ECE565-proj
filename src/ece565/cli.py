@@ -78,26 +78,29 @@ def experiment(out, plots):
         writer.writerows(rows)
     write_json(out/'manifest.json',dict(python=platform.python_version(),
                seeds=list(seeds),tasks_per_workload=120,cores=[4,8,16],
-               penalties=[0,1,4,12],margin=2,runs=len(rows),workload_sha256=hashes))
-    lines=['# Pilot experiment results','',
-           'Reproduce: `PYTHONPATH=src python3 -m ece565 experiment`','',
-           '432 runs: three workload types, three seeds, 4/8/16 cores, four penalties, four policies.',
+               penalties=[0,1,4,12],margin=2,policies=list(POLICIES),
+               runs=len(rows),workload_sha256=hashes))
+    lines=['# Scheduling experiment results','',
+           'Reproduce: `PYTHONPATH=src python3 -m ece565 experiment --no-plots`','',
+           f'{len(rows)} runs across three workload types, three seeds, 4/8/16 cores, '
+           f'four penalties, and {len(POLICIES)} policies.',
            'Each workload has 120 tasks. All policies receive identical saved inputs.',
+           'Changing the migration penalty only affects policies that can migrate tasks.',
            'Values below use 8 cores, migration penalty 4, margin 2; mean across seeds 7, 19, 42.','',
-           '| Workload | Policy | Makespan | Waiting | Utilization | Migrations |',
-           '|---|---|---:|---:|---:|---:|']
+           '| Workload | Policy | Makespan | Mean waiting | 95th-percentile waiting | Utilization | Migrations |',
+           '|---|---|---:|---:|---:|---:|---:|']
     for kind in KINDS:
         for policy in POLICIES:
             selected=[r for r in rows if r['workload']==kind and r['cores']==8
                       and r['migration_cost']==4 and r['policy']==policy]
             means=[fmean(r[k] for r in selected) for k in
-                   ('makespan','mean_waiting','mean_utilization','migrations')]
+                   ('makespan','mean_waiting','p95_waiting','mean_utilization','migrations')]
             lines.append(f'| {kind} | {policy} | {means[0]:.2f} | {means[1]:.2f} | '
-                         f'{means[2]:.1%} | {means[3]:.2f} |')
-    lines+=['','These are synthetic pilot results, not measurements of a real CPU or evidence of universal superiority.',
-            'The full CSV contains every run; the figure shows sample standard deviation across seeds.',
-            'The migration-aware rule optimizes a predicted individual finish-time saving, not global makespan.',
-            'More seeds, wider penalty/margin sweeps, and workload sensitivity analysis remain for the final study.']
+                         f'{means[2]:.2f} | {means[3]:.1%} | {means[4]:.2f} |')
+    lines+=['','These results come from synthetic workloads on identical simulated cores.',
+           'The CSV contains every run.',
+            'The 95th-percentile column averages the per-run nearest-rank percentiles across seeds.',
+            'Shortest job first assumes burst lengths are known when dispatching tasks.']
     (out/'RESULTS.md').write_text('\n'.join(lines)+'\n')
     if plots:
         from .plots import comparison
@@ -110,7 +113,8 @@ def main():
     sub=parser.add_subparsers(dest='command',required=True)
     for name in ('demo','experiment'):
         p=sub.add_parser(name)
-        p.add_argument('--out',type=Path,default=Path('results')/name)
+        default_directory = 'expanded_experiment' if name == 'experiment' else name
+        p.add_argument('--out',type=Path,default=Path('results')/default_directory)
         p.add_argument('--no-plots',action='store_true')
     p=sub.add_parser('run')
     p.add_argument('--input',type=Path)
